@@ -1,92 +1,67 @@
 @{
-    ViewData["Title"] = "Banca privada digital";
+    ViewData["Title"] = "Tu banca en un solo lugar";
+    ViewData["Description"] = "Consulta tus cuentas, tarjetas y movimientos en Artemis Banking Pro, una plataforma académica de banca digital.";
     Layout = "~/Views/Shared/_MarketingLayout.cshtml";
 }
 
-<section class="landing-hero" aria-labelledby="landing-title">
-    <div class="landing-orbit landing-orbit-one" aria-hidden="true"></div>
-    <div class="landing-orbit landing-orbit-two" aria-hidden="true"></div>
-    <div class="landing-hero-copy">
-        <p class="landing-eyebrow">Artemis Banking Pro <span></span> Banca privada digital</p>
-        <h1 id="landing-title">El valor de cada decisión,<br /><em>bien custodiado.</em></h1>
-        <p class="landing-lede">Una plataforma bancaria integral para consultar, administrar y mover productos financieros con una experiencia sobria, clara y precisa.</p>
-        <div class="landing-hero-actions">
-            <a asp-controller="AdvancedRegistration" asp-action="Step1" class="landing-primary">Abrir cuenta <span aria-hidden="true">→</span></a>
-            <a href="#ecosistema" class="landing-text-link">Explorar el ecosistema <span aria-hidden="true">↓</span></a>
+<section class="artemis-hero" aria-labelledby="artemis-title">
+    <div class="artemis-hero-etching" aria-hidden="true"><span class="artemis-orbit"></span><span class="artemis-orbit artemis-orbit-lower"></span></div>
+    <div class="artemis-hero-copy">
+        <h1 id="artemis-title">Precisión <span>en cada movimiento</span></h1>
+        <p>Cuentas, tarjetas y pagos en una plataforma de banca digital para clientes, comercios y sucursales.</p>
+        <div class="artemis-actions">
+            <a asp-controller="Account" asp-action="Register" class="artemis-button">Comenzar registro</a>
+            <a href="#ecosistema" class="artemis-link">Explorar los portales</a>
         </div>
     </div>
-    <div class="landing-hero-card" aria-label="Principios de Artemis Banking Pro">
-        <span class="landing-card-index">01 / 03</span>
-        <span class="landing-card-kicker">Diseñado para control</span>
-        <strong>Una vista, decisiones informadas.</strong>
-        <p>Productos, movimientos y estado de tus operaciones siempre en contexto.</p>
-        <div class="landing-card-rule"></div>
-        <small>Seguridad · Trazabilidad · Claridad</small>
-    </div>
+    <figure class="artemis-card">
+        <div class="artemis-stage" data-card-stage>
+            <img src="~/images/artemis-card.webp" alt="Tarjeta digital Artemis negra con chip dorado" width="1200" height="900" fetchpriority="high" />
+        </div>
+        <figcaption>
+            <span>Tarjeta digital Artemis</span>
+            <div class="artemis-finishes" data-card-finishes hidden>
+                <button type="button" data-finish="onyx" aria-label="Acabado ónix" aria-pressed="true"></button>
+                <button type="button" data-finish="gold" aria-label="Acabado oro cepillado" aria-pressed="false"></button>
+            </div>
+        </figcaption>
+    </figure>
 </section>
 
-<section id="ecosistema" class="landing-index" aria-labelledby="ecosystem-title">
-    <div class="landing-section-heading">
-        <p class="landing-eyebrow">El ecosistema</p>
-        <h2 id="ecosystem-title">Un sistema, cuatro perspectivas.</h2>
-        <p>Cada acceso está concebido para una responsabilidad distinta, sin perder coherencia ni visibilidad operativa.</p>
-    </div>
+<section id="ecosistema" class="artemis-portals" aria-labelledby="portals-title">
+    <h2 id="portals-title">Un acceso para cada tarea.</h2>
+    <div class="artemis-portal-grid">
+        <a href="~/Home/Client" class="artemis-portal">
+            <h3>Cliente</h3><p>Consulta tus cuentas, tarjetas y préstamos. Envía dinero y revisa tus movimientos.</p>
 
-    <div class="landing-portal-list">
-        <a href="~/Home/Client" class="landing-portal landing-portal-featured">
-            <span class="landing-portal-number">01</span>
-            <div>
-                <p>Portal personal</p>
-                <h3>Cliente</h3>
-            </div>
-            <span class="landing-portal-copy">Cuentas, tarjetas, préstamos, beneficiarios y operaciones en una vista privada.</span>
-            <span class="landing-portal-arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="~/Home/HermesPay" class="landing-portal">
-            <span class="landing-portal-number">02</span>
-            <div>
-                <p>Comercios afiliados</p>
-                <h3>Hermes Pay</h3>
-            </div>
-            <span class="landing-portal-copy">Pagos, consumos y control transaccional para comercios vinculados.</span>
-            <span class="landing-portal-arrow" aria-hidden="true">↗</span>
+        <a href="~/Home/HermesPay" class="artemis-portal">
+            <h3>Hermes Pay</h3><p>Gestiona cobros y consumos de comercios afiliados.</p>
         </a>
-        <a href="~/Home/Administration" class="landing-portal">
-            <span class="landing-portal-number">03</span>
-            <div>
-                <p>Gestión interna</p>
-                <h3>Administración</h3>
-            </div>
-            <span class="landing-portal-copy">Usuarios, productos, comercios y operaciones bajo control por roles.</span>
-            <span class="landing-portal-arrow" aria-hidden="true">↗</span>
+        <a href="~/Home/Administration" class="artemis-portal">
+            <h3>Administración</h3><p>Gestiona usuarios, productos financieros y comercios según tu rol.</p>
         </a>
-        <a href="~/Home/Cashier" class="landing-portal">
-            <span class="landing-portal-number">04</span>
-            <div>
-                <p>Atención en sucursal</p>
-                <h3>Cajero</h3>
-            </div>
-            <span class="landing-portal-copy">Depósitos, retiros, pagos y transferencias con trazabilidad operativa.</span>
-            <span class="landing-portal-arrow" aria-hidden="true">↗</span>
+        <a href="~/Home/Cashier" class="artemis-portal">
+            <h3>Cajero</h3><p>Registra depósitos, retiros, pagos y transferencias en ventanilla.</p>
         </a>
     </div>
 </section>
 
-<section class="landing-principles" aria-label="Principios de la plataforma">
-    <div class="landing-principle-heading">
-        <p class="landing-eyebrow">El estándar Artemis</p>
-        <h2>Diseño que prioriza lo esencial.</h2>
+<section class="artemis-film" aria-labelledby="film-title">
+    <div class="artemis-film-copy">
+        <h2 id="film-title">La tarjeta Artemis.</h2>
+        <p>Una mirada al diseño de la tarjeta digital, del acabado metálico al grabado.</p>
     </div>
-    <div class="landing-principle-grid">
-        <article><span>01</span><h3>Contexto antes de confirmar</h3><p>Las acciones financieras se presentan con sus datos relevantes y estado visible.</p></article>
-        <article><span>02</span><h3>Acceso definido por roles</h3><p>Cada perfil navega únicamente por los procesos que le corresponden.</p></article>
-        <article><span>03</span><h3>Operaciones trazables</h3><p>Los movimientos mantienen referencias, fechas y resultados para su consulta.</p></article>
-    </div>
+    <video controls playsinline preload="metadata" poster="@Url.Content("~/images/artemis-film.webp")" aria-label="Video de presentación de la tarjeta Artemis, sin audio" width="1280" height="720">
+        <source src="~/media/artemis-card-spot.mp4" type="video/mp4" />
+    </video>
 </section>
 
-<section class="landing-closing">
-    <p class="landing-eyebrow">Artemis Banking Pro</p>
-    <h2>Empieza con una identidad<br /><em>verificada.</em></h2>
-    <p>Regístrate con tu cédula y completa la validación de documento para abrir tu perfil.</p>
-    <a asp-controller="AdvancedRegistration" asp-action="Step1" class="landing-primary">Comenzar registro <span aria-hidden="true">→</span></a>
+<section class="artemis-close" aria-labelledby="close-title">
+    <h2 id="close-title">Crea tu perfil.</h2>
+    <a asp-controller="Account" asp-action="Register" class="artemis-button">Comenzar registro</a>
 </section>
+
+@section Scripts {
+    <script type="module" src="~/js/artemis-showcase.bundle.js" asp-append-version="true"></script>
+}

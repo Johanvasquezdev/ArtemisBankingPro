@@ -1,4 +1,4 @@
-﻿@using System.Globalization
+@using System.Globalization
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -13,6 +13,7 @@
     
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/abp-polish.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/artemis-design.css" asp-append-version="true" />
 </head>
 <body class="abp-shell abp-shell-cashier bg-ivory text-obsidian font-sans antialiased selection:bg-gold/20 selection:text-obsidian flex min-h-screen relative">
     <script>
@@ -26,14 +27,15 @@
         })();
     </script>
     <!-- Sidebar desktop -->
-    <!-- Sidebar Backdrop --><div id="sidebar-backdrop" class="fixed inset-0 bg-obsidian/60 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity opacity-0" onclick="toggleSidebar()"></div><aside id="main-sidebar" class="abp-sidebar fixed inset-y-0 left-0 z-50 flex h-screen w-64 flex-col bg-obsidian text-ivory shadow-xl transition-transform duration-300 transform -translate-x-full lg:translate-x-0">
+    <!-- Sidebar Backdrop --><div id="sidebar-backdrop" aria-hidden="true" hidden></div><aside id="main-sidebar" aria-label="Menú del panel" class="abp-sidebar fixed inset-y-0 left-0 z-50 flex h-screen w-64 flex-col bg-obsidian text-ivory shadow-xl transition-transform duration-300 transform -translate-x-full lg:translate-x-0">
+        <button type="button" data-close-sidebar aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         <div class="flex h-20 items-center border-b border-white/10 px-4">
             <div class="abp-brand-lockup w-56 shrink-0">
                 <partial name="_BrandLogo" model='"light"' />
             </div>
         </div>
 
-        <div class="flex-1 overflow-y-auto py-6 px-4">
+        <div data-sidebar-scroll class="flex-1 overflow-y-auto py-6 px-4">
             <div class="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-ivory/40">Operaciones</div>
             <nav class="space-y-1">
                 @{
@@ -109,7 +111,7 @@
         
         <header class="abp-topbar w-full bg-panel border-b border-obsidian/5 px-4 lg:px-8 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
             <div class="flex items-center gap-4">
-                <button type="button" onclick="toggleSidebar()" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-obsidian/5 text-obsidian/70 hover:bg-gold/10 hover:text-gold lg:hidden" aria-label="Abrir menú"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+                <button type="button" data-open-sidebar aria-controls="main-sidebar" aria-expanded="false" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-obsidian/5 text-obsidian/70 hover:bg-gold/10 hover:text-gold lg:hidden" aria-label="Abrir menú"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
                 <div>
                     <div class="text-[10px] lg:text-xs font-semibold tracking-wider text-gold uppercase mb-0.5 lg:mb-1">Portal del Cajero</div>
                     <h1 class="text-lg lg:text-3xl font-serif font-bold text-obsidian tracking-tight">Hola, @(User.Identity?.Name ?? "Cajero")</h1>
@@ -165,9 +167,5 @@
     <script src="~/lib/animejs/anime.min.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
-<script>function toggleSidebar(){var s=document.getElementById("main-sidebar");var b=document.getElementById("sidebar-backdrop");if(s.classList.contains("-translate-x-full")){s.classList.remove("-translate-x-full");b.classList.remove("hidden");setTimeout(()=>b.classList.remove("opacity-0"),10);}else{s.classList.add("-translate-x-full");b.classList.add("opacity-0");setTimeout(()=>b.classList.add("hidden"),300);}}</script></body>
+<script src="~/js/artemis-drawer.js" asp-append-version="true" defer></script></body>
 </html>
-
-
-
-

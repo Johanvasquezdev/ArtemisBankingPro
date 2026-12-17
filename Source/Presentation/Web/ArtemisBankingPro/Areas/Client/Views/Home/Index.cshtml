@@ -1,4 +1,4 @@
-﻿@model ABP.Core.Application.ViewModels.Client.ClientHomeViewModel
+@model ABP.Core.Application.ViewModels.Client.ClientHomeViewModel
 @{
     ViewData["Title"] = "Inicio";
     var culture = CultureInfo.GetCultureInfo("es-DO");
@@ -7,7 +7,7 @@
 }
 
 <!-- Welcome Section -->
-<div class="flex flex-col md:flex-row md:justify-between md:items-end mb-10 gap-4">
+<div class="abp-client-welcome flex flex-col md:flex-row md:justify-between md:items-end mb-10 gap-4">
     <div>
         <h1 class="font-serif text-4xl text-obsidian font-medium mb-1">Hola, @Model.ClientFullName</h1>
         <p class="text-obsidian/60 text-sm">Resumen de su portafolio privado</p>
@@ -25,20 +25,17 @@
 }
 
 <!-- Quick Actions -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+<div class="abp-client-quick-actions grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
     <a asp-controller="Transactions" asp-action="Express" class="group relative flex min-h-32 items-center justify-between overflow-hidden rounded-2xl border border-gold/20 bg-panel abp-glass-card abp-glow-border p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 no-underline">
         <div class="flex items-center gap-4">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/20 bg-gold/10 text-gold transition-all duration-300 group-hover:bg-gold group-hover:text-white">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3v18"/><path d="M3 17l4 4 4-4"/><path d="M7 21V3"/><path d="M21 7l-4-4-4 4"/></svg>
             </div>
             <div>
-                <h4 class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-dark">Transferir</h4>
-                <h3 class="mt-1 font-serif text-xl font-medium tracking-tight text-obsidian">Express</h3>
+                <span class="abp-quick-label text-gold-dark">Transferir</span>
+                <strong class="block mt-1 font-serif text-xl font-medium tracking-tight text-obsidian">Express</strong>
             </div>
         </div>
-        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-obsidian/10 text-obsidian/40 transition-all duration-300 group-hover:border-gold/40 group-hover:bg-gold/10 group-hover:text-gold" aria-hidden="true">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </span>
     </a>
     <a asp-controller="Transactions" asp-action="PayCreditCard" class="group relative flex min-h-32 items-center justify-between overflow-hidden rounded-2xl border border-gold/20 bg-panel abp-glass-card abp-glow-border p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 no-underline">
         <div class="flex items-center gap-4">
@@ -46,13 +43,10 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
             </div>
             <div>
-                <h4 class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-dark">Pagar</h4>
-                <h3 class="mt-1 font-serif text-xl font-medium tracking-tight text-obsidian">Tarjeta</h3>
+                <span class="abp-quick-label text-gold-dark">Pagar</span>
+                <strong class="block mt-1 font-serif text-xl font-medium tracking-tight text-obsidian">Tarjeta</strong>
             </div>
         </div>
-        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-obsidian/10 text-obsidian/40 transition-all duration-300 group-hover:border-gold/40 group-hover:bg-gold/10 group-hover:text-gold" aria-hidden="true">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </span>
     </a>
     <a asp-controller="CashAdvance" asp-action="Index" class="group relative flex min-h-32 items-center justify-between overflow-hidden rounded-2xl border border-gold/20 bg-panel abp-glass-card abp-glow-border p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 no-underline">
         <div class="flex items-center gap-4">
@@ -60,13 +54,10 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
             <div>
-                <h4 class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold-dark">Retirar</h4>
-                <h3 class="mt-1 font-serif text-xl font-medium tracking-tight text-obsidian">Avance</h3>
+                <span class="abp-quick-label text-gold-dark">Retirar</span>
+                <strong class="block mt-1 font-serif text-xl font-medium tracking-tight text-obsidian">Avance</strong>
             </div>
         </div>
-        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-obsidian/10 text-obsidian/40 transition-all duration-300 group-hover:border-gold/40 group-hover:bg-gold/10 group-hover:text-gold" aria-hidden="true">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </span>
     </a>
 </div>
 
@@ -358,4 +349,3 @@
         });
     </script>
 }
-

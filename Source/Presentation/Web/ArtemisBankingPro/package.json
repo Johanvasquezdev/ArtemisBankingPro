@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./app.css -o ./wwwroot/css/site.css"
+    "build:css": "npx @tailwindcss/cli -i ./app.css -o ./wwwroot/css/site.css",
+    "build:showcase": "esbuild Frontend/artemis-showcase.js --bundle --minify --legal-comments=eof --format=esm --outfile=wwwroot/js/artemis-showcase.bundle.js"
   },
   "keywords": [],
   "author": "",
@@ -13,10 +14,13 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "autoprefixer": "^10.5.4",
+    "esbuild": "0.28.2",
     "postcss": "^8.5.26",
     "tailwindcss": "^4.3.3"
   },
   "dependencies": {
-    "animejs": "^3.2.2"
+    "animejs": "^3.2.2",
+    "gsap": "3.12.5",
+    "three": "0.170.0"
   }
 }

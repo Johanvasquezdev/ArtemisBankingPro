@@ -1,14 +1,16 @@
 @model string
 @{
-    var tone = string.Equals(Model, "light", StringComparison.OrdinalIgnoreCase) ? "light" : "dark";
-    var logoPath = tone == "light"
-        ? "~/images/artemis-banking-logo-light.svg"
-        : "~/images/artemis-banking-logo.svg";
+    var useTheme = string.Equals(Model, "theme", StringComparison.OrdinalIgnoreCase);
+    var forceLight = string.Equals(Model, "light", StringComparison.OrdinalIgnoreCase);
+    var logoPath = forceLight ? "~/images/artemis-banking-logo-light.svg" : "~/images/artemis-banking-logo.svg";
 }
 
-<img src="@Url.Content(logoPath)"
-     alt="Artemis Banking Pro"
-     width="520"
-     height="140"
-     class="block h-auto w-full"
-     decoding="async" />
+@if (useTheme)
+{
+    <img class="artemis-logo artemis-logo-on-light" src="~/images/artemis-banking-logo.svg" width="321" height="126" alt="Artemis Banking Pro" />
+    <img class="artemis-logo artemis-logo-on-dark" src="~/images/artemis-banking-logo-light.svg" width="321" height="126" alt="Artemis Banking Pro" />
+}
+else
+{
+    <img class="artemis-logo block h-auto w-full" src="@Url.Content(logoPath)" width="321" height="126" alt="Artemis Banking Pro" />
+}

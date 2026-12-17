@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
@@ -16,6 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/abp-polish.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/artemis-design.css" asp-append-version="true" />
 </head>
 <body class="abp-shell abp-shell-client bg-ivory text-obsidian font-sans antialiased min-h-screen">
     <script>
@@ -29,7 +30,8 @@
         })();
     </script>
     <!-- Sidebar desktop -->
-    <!-- Sidebar Backdrop --><div id="sidebar-backdrop" class="fixed inset-0 bg-obsidian/60 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity opacity-0" onclick="toggleSidebar()"></div><aside id="main-sidebar" class="abp-sidebar fixed inset-y-0 left-0 z-50 flex h-screen w-64 flex-col bg-obsidian text-ivory shadow-xl transition-transform duration-300 transform -translate-x-full lg:translate-x-0">
+    <!-- Sidebar Backdrop --><div id="sidebar-backdrop" aria-hidden="true" hidden></div><aside id="main-sidebar" aria-label="Menú del panel" class="abp-sidebar fixed inset-y-0 left-0 z-50 flex h-screen w-64 flex-col bg-obsidian text-ivory shadow-xl transition-transform duration-300 transform -translate-x-full lg:translate-x-0">
+        <button type="button" data-close-sidebar aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         <div class="flex h-20 items-center border-b border-white/10 px-4">
                 <a asp-area="Client" asp-controller="Home" asp-action="Index" class="flex items-center gap-3 no-underline">
                 <span class="abp-brand-lockup block w-56 shrink-0">
@@ -38,7 +40,7 @@
             </a>
         </div>
 
-        <nav class="flex-1 overflow-y-auto px-3 py-6" aria-label="NavegaciÃ³n principal">
+        <nav data-sidebar-scroll class="flex-1 overflow-y-auto px-3 py-6" aria-label="NavegaciÃ³n principal">
             <div class="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-ivory/40">Operaciones</div>
             <div class="flex flex-col gap-1">
                 <a asp-area="Client" asp-controller="Profile" asp-action="Index"
@@ -104,14 +106,9 @@
         <header class="abp-topbar sticky top-0 z-10 border-b border-obsidian/5 bg-panel px-6 py-4 shadow-sm lg:px-8">
             <div class="flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <button type="button" onclick="toggleSidebar()" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-obsidian/5 text-obsidian/70 hover:bg-gold/10 hover:text-gold lg:hidden" aria-label="Abrir menú"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+                    <button type="button" data-open-sidebar aria-controls="main-sidebar" aria-expanded="false" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-obsidian/5 text-obsidian/70 hover:bg-gold/10 hover:text-gold lg:hidden" aria-label="Abrir menú"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
                     <div class="client-mobile-brand lg:hidden w-48 shrink-0">
-                        <div class="client-mobile-logo-dark">
-                            <partial name="_BrandLogo" model='"dark"' />
-                        </div>
-                        <div class="client-mobile-logo-light hidden">
-                            <partial name="_BrandLogo" model='"light"' />
-                        </div>
+                        <partial name="_BrandLogo" model='"theme"' />
                     </div>
                     <div class="hidden lg:block">
                         <p class="mb-1 text-xs font-semibold uppercase tracking-wider text-obsidian/40">Panel del Cliente</p>
@@ -166,10 +163,5 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/spa.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
-<script>function toggleSidebar(){var s=document.getElementById("main-sidebar");var b=document.getElementById("sidebar-backdrop");if(s.classList.contains("-translate-x-full")){s.classList.remove("-translate-x-full");b.classList.remove("hidden");setTimeout(()=>b.classList.remove("opacity-0"),10);}else{s.classList.add("-translate-x-full");b.classList.add("opacity-0");setTimeout(()=>b.classList.add("hidden"),300);}}</script></body>
+<script src="~/js/artemis-drawer.js" asp-append-version="true" defer></script></body>
 </html>
-
-
-
-
-

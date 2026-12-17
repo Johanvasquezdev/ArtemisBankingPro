@@ -1,0 +1,12 @@
+@model int
+@{
+    var steps = new[] { "Identidad", "Teléfono", "Biometría" };
+}
+<nav class="identity-progress" aria-label="Avance del registro">
+    <ol>
+        @for (var i = 0; i < steps.Length; i++)
+        {
+            <li aria-current="@(Model == i + 1 ? "step" : null)" class="@(Model > i + 1 ? "is-complete" : null)">@steps[i]</li>
+        }
+    </ol>
+</nav>

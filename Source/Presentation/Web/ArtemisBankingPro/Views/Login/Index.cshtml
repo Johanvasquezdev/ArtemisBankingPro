@@ -8,7 +8,7 @@
     <!-- Left Visual (Image) -->
     <div class="hidden lg:flex relative w-1/2 overflow-hidden bg-obsidian">
         <div class="absolute inset-0">
-            <img src="~/images/bank-bg.jpg" class="w-full h-full object-cover opacity-80" alt="Classic Bank Facade" />
+            <img src="~/images/bank-bg.jpg" class="w-full h-full object-cover opacity-80" alt="" />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
         </div>
         
@@ -21,14 +21,14 @@
 
             <div class="max-w-md">
                 <h2 class="font-serif text-4xl text-white mb-4 leading-tight">
-                    Su patrimonio, protegido con estándares de élite.
+                    El acceso a tu banca Artemis
                 </h2>
                 <div class="flex items-center gap-3 text-ivory/80 text-sm">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-gold" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                         <path d="m9 12 2 2 4-4"/>
                     </svg>
-                    <span>Cifrado de grado bancario · Verificación multifactor</span>
+                    <span>Cuentas, tarjetas y operaciones</span>
                 </div>
             </div>
         </div>
@@ -40,18 +40,13 @@
         <div class="w-full max-w-sm">
             
             <div class="auth-login-mobile-logo lg:hidden mb-8">
-                <div class="auth-login-logo-dark w-48">
-                    <div class="block dark:hidden"><partial name="_BrandLogo" model='"dark"' /></div><div class="hidden dark:block"><partial name="_BrandLogo" model='"light"' /></div>
-                </div>
-                <div class="auth-login-logo-light hidden w-48">
-                    <partial name="_BrandLogo" model='"light"' />
-                </div>
+                <partial name="_BrandLogo" model='"theme"' />
             </div>
 
             <div class="mb-10">
                 <h1 class="font-serif text-3xl font-medium text-obsidian mb-2">Bienvenido de vuelta</h1>
                 <p class="text-obsidian/60 text-sm">
-                    Inicie sesión en su cuenta exclusiva de Artemis Banking Pro.
+                    Inicia sesión para acceder a tu portal.
                 </p>
             </div>
 
@@ -91,7 +86,7 @@
                     <label asp-for="Password" class="absolute left-12 top-2 text-xs leading-4 text-obsidian/40 peer-focus:text-gold transition-colors pointer-events-none">
                         Contraseña
                     </label>
-                    <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-obsidian/40 hover:text-gold transition-colors" onclick="togglePasswordVisibility('LoginPassword', this)">
+                    <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-obsidian/40 hover:text-gold transition-colors" aria-label="Mostrar u ocultar contraseña" onclick="togglePasswordVisibility('LoginPassword', this)">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -122,13 +117,12 @@
                 <div class="flex items-start justify-between gap-5">
                     <div>
                         <h2 id="registration-title" class="font-serif text-xl text-obsidian">¿Aún no eres cliente?</h2>
-                        <p class="mt-1 text-sm leading-6 text-obsidian/60">Abre tu perfil con tu cédula y valida tu documento mediante verificación OCR.</p>
+                        <p class="mt-1 text-sm leading-6 text-obsidian/60">Completa tus datos para solicitar una cuenta.</p>
                     </div>
                     <svg class="mt-1 shrink-0 text-gold" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3M6 16c.6-1.5 1.6-2.3 3-2.3s2.4.8 3 2.3"/></svg>
                 </div>
-                <a asp-controller="AdvancedRegistration" asp-action="Step1" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 px-4 py-3 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-obsidian">
-                    Abrir cuenta con mi cédula
-                    <span aria-hidden="true">→</span>
+                <a asp-controller="Account" asp-action="Register" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gold/50 px-4 py-3 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-obsidian">
+                    Crear cuenta
                 </a>
             </section>
 
@@ -138,7 +132,7 @@
                 </svg>
                 <div class="text-sm text-obsidian/80">
                     <strong class="block font-medium mb-1">¿Tu cuenta aún no está activa?</strong>
-                    Ponte en contacto con tu asesor patrimonial personal para completar la activación de tus credenciales de acceso.
+                    Revisa tu correo para encontrar el enlace de activación.
                 </div>
             </div>
 
@@ -172,4 +166,3 @@
         const passwordInput = document.getElementById('LoginPassword');
     </script>
 }
-

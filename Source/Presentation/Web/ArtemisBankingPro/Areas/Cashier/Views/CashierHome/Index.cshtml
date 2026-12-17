@@ -2,53 +2,25 @@
 @using ABP.Core.Domain.Enums
 @using System.Globalization
 @{
-    ViewData["Title"] = "Dashboard de Cajero";
+    ViewData["Title"] = "Panel de cajero";
 }
 
-<div class="abp-grid-3 abp-mb-xl">
-    <div class="abp-kpi-card abp-panel abp-glass-card abp-glow-border">
-        <div class="abp-flex abp-items-center abp-gap-sm abp-mb-sm">
-            <div class="abp-kpi-icon" style="color: var(--abp-gold); background: var(--abp-gold-bg); padding: 0.5rem; border-radius: 8px;">
-                <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="1" x2="12" y2="23"></line>
-                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                </svg>
-            </div>
-            <div class="abp-kpi-label abp-eyebrow abp-text-muted">Transacciones hoy</div>
-        </div>
-        <div class="abp-kpi-value abp-heading-lg abp-font-mono">@Model.TodayTransactions</div>
+
+<section class="artemis-ops-summary" aria-label="Actividad de hoy">
+    <div class="artemis-ops-group">
+        <h2>Actividad de hoy</h2>
+        <dl class="artemis-metrics">
+            <div><dt>Transacciones</dt><dd>@Model.TodayTransactions.ToString("N0", CultureInfo.GetCultureInfo("es-DO"))</dd></div>
+            <div><dt>Depósitos</dt><dd>@Model.TodayDeposits.ToString("C2", CultureInfo.GetCultureInfo("es-DO"))</dd></div>
+            <div><dt>Retiros</dt><dd>@Model.TodayWithdrawals.ToString("C2", CultureInfo.GetCultureInfo("es-DO"))</dd></div>
+        </dl>
     </div>
-    
-    <div class="abp-kpi-card abp-panel abp-glass-card abp-glow-border">
-        <div class="abp-flex abp-items-center abp-gap-sm abp-mb-sm">
-            <div class="abp-kpi-icon" style="color: var(--abp-success); background: rgba(40, 167, 69, 0.1); padding: 0.5rem; border-radius: 8px;">
-                <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-            </div>
-            <div class="abp-kpi-label abp-eyebrow abp-text-muted">Depósitos hoy</div>
-        </div>
-        <div class="abp-kpi-value abp-heading-lg abp-font-mono">@Model.TodayDeposits.ToString("C2", CultureInfo.GetCultureInfo("es-DO"))</div>
-    </div>
-    
-    <div class="abp-kpi-card abp-panel abp-glass-card abp-glow-border">
-        <div class="abp-flex abp-items-center abp-gap-sm abp-mb-sm">
-            <div class="abp-kpi-icon" style="color: var(--abp-danger); background: rgba(220, 53, 69, 0.1); padding: 0.5rem; border-radius: 8px;">
-                <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-            </div>
-            <div class="abp-kpi-label abp-eyebrow abp-text-muted">Retiros hoy</div>
-        </div>
-        <div class="abp-kpi-value abp-heading-lg abp-font-mono">@Model.TodayWithdrawals.ToString("C2", CultureInfo.GetCultureInfo("es-DO"))</div>
-    </div>
-</div>
+</section>
 
 <div class="abp-grid-2-1">
     <!-- Quick Actions -->
     <div>
-        <h2 class="abp-heading-md abp-mb-md">Acciones Rápidas</h2>
+        <h2 class="abp-heading-md abp-mb-md">Acciones rápidas</h2>
         <div class="abp-grid-2 abp-gap-md">
             <a href="/Cashier/CashierHome/Deposit" class="abp-quick-action abp-panel abp-glass-card abp-glow-border abp-panel-highlight abp-flex abp-items-center abp-justify-between" style="text-decoration: none; color: inherit;">
                 <div class="abp-flex abp-items-center abp-gap-md">
@@ -59,9 +31,6 @@
                         <div class="abp-font-serif" style="font-weight: 600;">Depósito</div>
                         <div class="abp-text-muted" style="font-size: 0.85rem;">Ingreso a cuenta</div>
                     </div>
-                </div>
-                <div class="qa-arrow abp-text-gold">
-                    <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
             
@@ -75,9 +44,6 @@
                         <div class="abp-text-muted" style="font-size: 0.85rem;">Extracción de fondos</div>
                     </div>
                 </div>
-                <div class="qa-arrow abp-text-gold">
-                    <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </div>
             </a>
             
             <a href="/Cashier/CashierHome/PayCreditCard" class="abp-quick-action abp-panel abp-glass-card abp-glow-border abp-panel-highlight abp-flex abp-items-center abp-justify-between" style="text-decoration: none; color: inherit;">
@@ -89,9 +55,6 @@
                         <div class="abp-font-serif" style="font-weight: 600;">Pago de Tarjeta</div>
                         <div class="abp-text-muted" style="font-size: 0.85rem;">Abono a TC</div>
                     </div>
-                </div>
-                <div class="qa-arrow abp-text-gold">
-                    <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
             
@@ -105,9 +68,6 @@
                         <div class="abp-text-muted" style="font-size: 0.85rem;">Abono a capital</div>
                     </div>
                 </div>
-                <div class="qa-arrow abp-text-gold">
-                    <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </div>
             </a>
             
             <a href="/Cashier/CashierHome/TransferToThirdParty" class="abp-quick-action abp-panel abp-glass-card abp-glow-border abp-panel-highlight abp-flex abp-items-center abp-justify-between" style="text-decoration: none; color: inherit; grid-column: 1 / -1;">
@@ -119,9 +79,6 @@
                         <div class="abp-font-serif" style="font-weight: 600;">Transferencia a Terceros</div>
                         <div class="abp-text-muted" style="font-size: 0.85rem;">Entre cuentas del banco</div>
                     </div>
-                </div>
-                <div class="qa-arrow abp-text-gold">
-                    <svg class="abp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
             </a>
         </div>

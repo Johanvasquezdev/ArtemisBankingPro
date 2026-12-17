@@ -2,11 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="@(ViewData["Description"] ?? "Artemis Banking Pro, plataforma académica de banca digital.")" />
     <title>@ViewData["Title"] · Artemis Banking Pro</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
     <script>
@@ -15,12 +13,14 @@
             document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark';
         })();
     </script>
+    <link rel="stylesheet" href="~/css/artemis-design.css" asp-append-version="true" />
 </head>
 <body class="marketing-body">
+    <a class="artemis-skip" href="#marketing-content">Saltar al contenido</a>
     <div class="marketing-shell">
         <header class="marketing-header">
             <a href="~/" class="marketing-brand" aria-label="Inicio Artemis Banking Pro">
-                <partial name="_BrandLogo" model='"dark"' />
+                <partial name="_BrandLogo" model='"theme"' />
             </a>
             <nav class="marketing-nav" aria-label="Navegación principal">
                 <a href="~/Home/Client">Cliente</a>
@@ -30,11 +30,11 @@
             </nav>
             <div class="marketing-actions">
                 <partial name="_ThemeToggle" />
-                <a asp-controller="Login" asp-action="Index" class="marketing-login">Ingresar <span aria-hidden="true">↗</span></a>
+                <a asp-controller="Login" asp-action="Index" class="marketing-login">Ingresar</a>
             </div>
         </header>
 
-        <main class="marketing-main">
+        <main class="marketing-main" id="marketing-content">
             @RenderBody()
         </main>
 
@@ -51,6 +51,20 @@
             <small>© @DateTime.UtcNow.Year Artemis Banking Pro</small>
         </footer>
     </div>
+        <nav class="artemis-tabbar" aria-label="Navegación móvil">
+            <a href="~/" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "page" : null)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6h6v6"/></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="~/#ecosistema">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>
+                <span>Portales</span>
+            </a>
+            <a asp-controller="Login" asp-action="Index">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+                <span>Ingresar</span>
+            </a>
+        </nav>
     <script src="~/lib/animejs/anime.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
