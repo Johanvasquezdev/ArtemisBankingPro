@@ -358,7 +358,6 @@ html[data-theme='light'] .artemis-orbit { border-color: rgb(135 91 41 / .56); }
     .artemis-portal p { font-size: .88rem; line-height: 1.45; }
 }
 
-.abp-auth-shell .auth-login-page { font-family: "DM Sans", system-ui, sans-serif; } .abp-auth-shell .auth-login-page .font-serif { font-family: "Cormorant Garamond", Georgia, serif; }
 
 
 .artemis-logo { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; }
