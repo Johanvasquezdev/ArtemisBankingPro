@@ -30,7 +30,8 @@ builder.Services.AddMemoryCache();
 
 var app = builder.Build();
 
-var supportedCultures = new[] { "es" };
+// Dominican peso and HTML number inputs use a period as decimal separator.
+var supportedCultures = new[] { "es-DO" };
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture(supportedCultures[0])
     .AddSupportedCultures(supportedCultures)

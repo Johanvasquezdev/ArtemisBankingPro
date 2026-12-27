@@ -8,7 +8,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] â€” Artemis Banking Pro</title>
+    <title>@ViewData["Title"] — Artemis Banking Pro</title>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/abp-polish.css" asp-append-version="true" />
@@ -36,7 +36,7 @@
             </a>
         </div>
 
-        <nav data-sidebar-scroll class="flex-1 overflow-y-auto px-3 py-6" aria-label="NavegaciÃ³n principal">
+        <nav data-sidebar-scroll class="flex-1 overflow-y-auto px-3 py-6" aria-label="Navegación principal">
             <div class="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-ivory/40">Operaciones</div>
             <div class="flex flex-col gap-1">
                 <a asp-area="Client" asp-controller="Profile" asp-action="Index"
@@ -93,7 +93,7 @@
         <div class="border-t border-white/10 p-4">
             <a asp-area="" asp-controller="Login" asp-action="Logout" class="flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-ivory/70 no-underline transition-colors hover:bg-white/5 hover:text-ivory">
                 <svg class="h-4 w-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                Cerrar sesiÃ³n
+                Cerrar sesión
             </a>
         </div>
     </aside>
@@ -114,7 +114,7 @@
 
                 <div class="flex items-center gap-3">
                     <partial name="_ThemeToggle" />
-                    <a asp-area="" asp-controller="Login" asp-action="Logout" class="flex h-9 w-9 items-center justify-center rounded-full bg-obsidian/5 text-obsidian transition-colors hover:bg-gold hover:text-white" title="Cerrar sesiÃ³n" aria-label="Cerrar sesiÃ³n">
+                    <a asp-area="" asp-controller="Login" asp-action="Logout" class="flex h-9 w-9 items-center justify-center rounded-full bg-obsidian/5 text-obsidian transition-colors hover:bg-gold hover:text-white" title="Cerrar sesión" aria-label="Cerrar sesión">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     </a>
                 </div>
@@ -131,7 +131,7 @@
                         </div>
                         <span class="text-sm font-medium">@success</span>
                     </div>
-                    <button class="text-obsidian/40 transition-colors hover:text-gold focus:outline-none" onclick="this.parentElement.remove()" aria-label="Cerrar mensaje">Ã—</button>
+                    <button class="text-obsidian/40 transition-colors hover:text-gold focus:outline-none" onclick="this.parentElement.remove()" aria-label="Cerrar mensaje">×</button>
                 </div>
             }
             @if (TempData["ErrorMessage"] is string error && !string.IsNullOrEmpty(error))
@@ -141,7 +141,7 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
                         <span class="text-sm font-medium">@error</span>
                     </div>
-                    <button class="text-red-600 transition-colors hover:text-red-800 focus:outline-none" onclick="this.parentElement.remove()" aria-label="Cerrar mensaje">Ã—</button>
+                    <button class="text-red-600 transition-colors hover:text-red-800 focus:outline-none" onclick="this.parentElement.remove()" aria-label="Cerrar mensaje">×</button>
                 </div>
             }
 
@@ -149,7 +149,7 @@
         </main>
 
         <footer class="mt-auto flex items-center justify-between border-t border-obsidian/10 px-6 py-6 text-xs text-obsidian/40 lg:px-8">
-            <span>Â© 2026 Artemis Banking Pro</span>
+            <span>© 2026 Artemis Banking Pro</span>
             <span class="hidden uppercase tracking-widest sm:inline">Private Wealth Management</span>
         </footer>
     </div>
